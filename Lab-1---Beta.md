@@ -1,4 +1,8 @@
-# Pre-requisites
+# 1. Set up Development environment
+
+Before setting up the dev environment, please download the binaries and install them as mentioned in the Pre-requisites section and then proceed ahead
+
+## 1.1 Pre-requisites
 
 For this lab, you will require knowledge to build application using react and the following software to set up a development environment.
 
@@ -13,7 +17,7 @@ To download the supported version of Adobe Experience Manager as a Cloud Service
 
 Before moving ahead ensure `java`, `mvn`, `node`, `npm` are configured in your path and are working on the command line.
 
-## Set up development environment
+## 1.2 Start Local AEM Author Instance
 
 Follow the instructions mentioned in the section [Set up a local development environment and initial development project](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/using/setup-development-environment.html?lang=en)
 
@@ -22,7 +26,7 @@ Follow the instructions mentioned in the section [Set up a local development env
 > 3. Access the local [AEM Author](http://localhost:4502) instance, and access Help > “About Adobe Experience Manager” to validate the versions. Adobe Experience Manager version should be greater than or equal to: 2022.7.8005.xxx (with a suffix – PRERELEASE), and Adobe Experience Manager Forms version greater than or equal to: 2022.07.06.02.xxx.
 
 
-### Generate the sample archetype project
+## 1.3 Generate the sample archetype project
 
 - Open the command prompt and run the below command to create an Experience Manager Forms as a Cloud Service project. Use archetypeVersion 37 or later
 
@@ -42,11 +46,14 @@ mvn -B org.apache.maven.plugins:maven-archetype-plugin:3.2.1:generate \
 https://experienceleague.adobe.com/docs/experience-cloud-kcs/kbarticles/KA-17454.html?lang=en
 ```
 
-## Deploy the archetype project to create first headless adaptive form
+## 1.4 Build/Deploy the archetype project to create first headless adaptive form
 
-- Navigate to the directory of your headlessform project created in the archetype
-- Deploy the project to your local development environment to locally create headless adaptive forms. To deploy to your local development environment, use the following command:
-
+- Open Command line and navigate to the directory of your headlessform project created in the archetype
+- Building the project will take some time since it requires downloading multiple dependencies from different repositories.
+```
+mvn clean install
+```
+- You can optionally deploy the project beforehand to your local aem instance to save time during the lab. To deploy to your local development environment, use the following command:
 ```
 mvn -PautoInstallPackage clean install
 ```
@@ -75,9 +82,9 @@ mvn -PautoInstallPackage clean install
 ```
 - The local author instance should now show a template `Blank with Core Components` during Adaptive Form creation.
 
-# Create your first headless adaptive form
+# 2. Create your first headless adaptive form
 
-## Create a Headless Adaptive Form inside AEM
+## 2.1 Create a Headless Adaptive Form inside AEM
 
 * Open your browser and enter the URL of the author instance. If you started the author instance with defaults as mentioned in the official docs, it should be `http://localhost:4502/` 
 * After you are logged in, in the upper-left corner, tap **Adobe Experience Manager** > **Forms** > **Forms & Documents**. Tap Create and select Adaptive Form. 
@@ -90,7 +97,7 @@ mvn -PautoInstallPackage clean install
 
 > If form does not render on content frame, AEM Cloud service SDK was not started including the argument `-r prerelease`
 
-# Form rendering during local development
+# 3. Form rendering during local development
 
 - To render the form, hosted on your local development machine. Open the `[Archetype project]/ui.frontend.react.forms.af/.env` file and set the path of form. For example, `/content/forms/af/contact`. Open the command prompt and navigate to the `ui.frontend.react.forms.af` project and run the following command:
 ```
@@ -103,7 +110,7 @@ npm run start
 
 - Once the above command is run, wait for the following message `webpack compiled with 4 warnings`. This means that the local development server has started successfully.
 
-# Authoring form json using VS Code Plugin
+# 4. Authoring form json using VS Code Plugin
 
 - Open the `[Archetype project]/ui.content/src/main/content/jcr_root/content/dam/myheadlessform/af_model_sample.json/jcr_content/renditions/original` file in Visual Studio Code. This file is the same form model definition which we had uploaded in previous steps
 
@@ -127,7 +134,7 @@ npm run start
     },
 ``` 
 
-# Front-end module customisation
+# 5.  Front-end module customisation
 
 - The `:type` field above represents custom component. Let's change the `[Archetype project]\ui.frontend.react.forms.af` module to include this new component
 
@@ -213,7 +220,7 @@ mvn -PautoInstallPackage clean install
 [INFO] Total time:  02:24 min
 ```
 
-# Submission
+# 6. Verify Submission
 
 - Open the `contact` form which was created earlier in form editor. Tap the Adaptive Forms Container component and Tap Properties. In the properties explorer, under `submission` select `submit action` as `Submit to rest end point` and check the `enable post request` checkbox. To input a value for `URL for post request`, go to `https://requestbin.com/` and click on `create a public bin`, this would create a public HTTP end point in the following format (for example) https://enphg7yiuy00c.x.pipedream.net. Input this value in the `URL for post request field` and save the Properties dialog.
 
