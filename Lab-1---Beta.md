@@ -226,4 +226,4 @@ mvn -PautoInstallPackage clean install
 
 - Navigate to the form on preview mode in AEM or on local development server, and on submit you should see the data on the public end point. API definition for submit end point can be checked [here](https://opensource.adobe.com/aem-forms-af-runtime/api/#operation/submitForm)
 
-> If submission does not work, the step 2 mentioned [here](#5.-Front-end-module-customisation) did not execute successfully
+> If submission does not work, the step 2 mentioned [here](#5-Front-end-module-customisation) did not execute successfully
