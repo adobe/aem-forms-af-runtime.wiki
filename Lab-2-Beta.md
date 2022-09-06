@@ -13,7 +13,7 @@ For this session, please setup development environment as mentioned in the [last
 - Once the file is opened in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
 > One would need to still make use of machine/human translation to actually translate the string as per language.
 
-- You should see `afs:translationIds` under properties for all form objects which contains localisable keys. 
+- You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
 
 
