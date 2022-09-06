@@ -17,6 +17,8 @@ For this session, please setup development environment as mentioned in the [last
 
 - Let's import the dictionary created in the last step in the front end module. Update the `Form.tsx` file present inside `ui.frontend.react.forms.af` module with the [following](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)
 
+- Preview the form on your local development server by following the steps mentioned [here](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#3-form-rendering-during-local-development)
+
 
 
 
