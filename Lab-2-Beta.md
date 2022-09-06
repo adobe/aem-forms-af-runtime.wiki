@@ -8,7 +8,7 @@ For this session, please setup development environment as mentioned in the [last
 
 # 2. Localisation of a multi-step form
 
-- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/examples/multistep.form.json). Create `examples` folder inside `ui.frontend.react.forms.af` module and move the above downloaded file inside the directory. Open this file in VS Code.
+- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/examples/multistep.form.json). Create `examples` folder inside `ui.frontend.react.forms.af` module and move the above downloaded file inside the directory. Open this file in VS Code.
 
 - Once the file is opened in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
 > One would need to still make use of machine/human translation to actually translate the string as per language.
@@ -18,6 +18,7 @@ For this session, please setup development environment as mentioned in the [last
 - Let's import the dictionary created in the last step in the front end module. Update the `Form.tsx` file present inside `ui.frontend.react.forms.af` module with the [following](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)
 
 - Preview the form on your local development server by following the steps mentioned [here](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#3-form-rendering-during-local-development)
+> To preview during local development, please update form json using the form container properties dialog for the form `/content/forms/af/contact`
 
 
 
