@@ -15,7 +15,7 @@ For this session, please setup development environment as mentioned in the [last
 
 - You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
-- Let's import the dictionary created in the last step in the front end module. Update the `Form.tsx` file present inside `ui.frontend.react.forms.af` with the [following](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)
+- Let's import the dictionary created in the last step in the front end module. Update the `Form.tsx` file present inside `ui.frontend.react.forms.af` module with the [following](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)
 
 
 
