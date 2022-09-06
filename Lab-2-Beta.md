@@ -8,7 +8,7 @@ For this session, please setup development environment as mentioned in the [last
 
 # 2. Localisation of a multi-step form
 
-- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/examples/multistep.form.json). Open this file in VS Code.
+- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/examples/multistep.form.json). Create `examples` folder inside `ui.frontend.react.forms.af` module and move the above downloaded file inside the directory. Open this file in VS Code.
 
 - Once the file is opened in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
 > One would need to still make use of machine/human translation to actually translate the string as per language.
