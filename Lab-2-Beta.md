@@ -6,7 +6,7 @@ For this session, please setup development environment as mentioned in the [last
 
 - Install the latest [visual code extension](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/assets/adaptive-form-builder-0.12.0.vsix?lang=en) which is **required** to localise adaptive form definition. To use the new version, uninstall the previous version and install the latest one. More details can be found [here](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/using/visual-studio-code-extension-for-headless-adaptive-forms.html)
 
-- To fetch the form model definition from local development server without using AEM, we would need to update the environment variables and web pack configuration. Let's first install web pack plugin and react router related dependencies using the following command,
+- To fetch the form model definition from local development server without using AEM, we would need to update the environment variables and web pack configuration. Let's first install web pack plugin and react router related dependencies (for localisation) using the following command,
 ```
 npm install --save-dev copy-webpack-plugin --save react-router-dom react-router
 ```
@@ -47,7 +47,7 @@ npm run start
 
 - Change the translation for the string `Identify Yourself` in the `de-DE` language by navigating to `generated/__localization__` folder. For now, let's change it to `Identify Yourself de`
 
-- Open the form in local development server by navigating to `localhost:3000/de-DE` and you should see the above string translated
+- Open the form in local development server by navigating to `localhost:3000/de-DE` and you should see the above string translated. The dictionary is fetched from the local development server, you can check the `network tab` in browser dev tools.
 
 
 
