@@ -2,7 +2,7 @@
 
 For this session, please setup development environment as mentioned in the [last session](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#1-set-up-development-environment). It is expected that you have completed lab 1 before this lab session. Additionally, one would have to install the following artifacts to use the new features like localization, forms web sdk improvements etc
 
-- Navigate to the `ui.frontend.forms.af` module inside the project created during last lab session and update the forms web sdk to the latest version (ie) `0.22.4`. An example can be seen [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/package.json#L37-L39) and re-build the project after updating the dependencies.
+- Navigate to the `ui.frontend.forms.af` module inside the project created during last lab session and update the forms web sdk to the latest version (ie) `0.22.4`. An example can be seen [here](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/package.json#L38-L40) and re-build the project after updating the dependencies.
 
 - Install the latest [visual code extension](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/assets/adaptive-form-builder-0.12.0.vsix?lang=en) which has support to localise adaptive form definition. To use the new version, uninstall the previous version and install the latest one. More details can be found [here](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/using/visual-studio-code-extension-for-headless-adaptive-forms.html)
 
@@ -14,19 +14,30 @@ For this session, please setup development environment as mentioned in the [last
 
 - Let's download the form model definition of this adaptive form to local file system. Let's use the [list forms API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/List-Forms) to get the id of this form. For example, in this case, search for the form `/content/forms/af/contact` in the output of the API and based on the `id`, use the [fetch form API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/Get-Form-Definition) to get the form mode definition. Right click, click on `Save As`, rename the extension to `.form.json` and save it inside `public` folder of `ui.frontend.react.forms.af` module. Please remove the additional fields `afModelDefinition`, `dataSchema` and `submissionTypes` from the json so that it aligns to the `adaptive form v2` schema.
 
+- To fetch the form model definition from local development server without using AEM, we would need to update the environment variables and web pack configuration. Let's first install web pack plugin and react router related dependencies using the following command,
+```
+npm install --save-dev copy-webpack-plugin --save react-router-dom react-router
+```
+
+- Copy and paste the file contents from [`webpack.common.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.common.js), [`webpack.dev.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.dev.js), [`.env`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env), [`.env.development`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env.development) in `ui.frontend.react.forms.af` module . Also, copy the file [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx` ](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and past it inside `src` folder of `ui.frontend.react` 
+
+- Preview the form in local development server using the following command,
+```
+npm run start
+```
+
 
 # 3. Localisation of a multi-step form
 
-- Open the form model definition in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
+- Open the form model definition saved earlier in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
 > One would need to still make use of machine/human translation to actually translate the string as per language.
 
 
 - You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
-- To preview the form in a particular locale, we have made use of `react-router`. With the help of this library, we could pass language in the URL path. To install the related dependencies, navigate to `ui.frontend.react.forms.af` and run the following command
-> npm install react-router-dom react-router
+- To preview the form in a particular locale, we have made use of `react-router`. With the help of this library, we could pass language in the URL path. 
 
-- Let's import the dictionary created in the last step in the front end module. Copy the [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and paste these files inside `src` directory of `ui.frontend.react.forms.af` module.
+- Let's import the dictionary created in the last step in the front end module.
 
 - Preview the form on your local development server by following the steps mentioned [here](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#3-form-rendering-during-local-development)
 
