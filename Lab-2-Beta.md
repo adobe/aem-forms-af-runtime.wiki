@@ -19,7 +19,7 @@ For this session, please setup development environment as mentioned in the [last
 npm install --save-dev copy-webpack-plugin --save react-router-dom react-router
 ```
 
-- Copy and paste the file contents from [`webpack.common.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.common.js), [`webpack.dev.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.dev.js), [`.env`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env), [`.env.development`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env.development) in `ui.frontend.react.forms.af` module . Also, copy the file [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx` ](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and past it inside `src` folder of `ui.frontend.react` 
+- Copy and paste the file contents from [`webpack.common.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.common.js), [`webpack.dev.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.dev.js), [`.env`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env), [`.env.development`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env.development) and [`tsconfig.json`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/tsconfig.json) in `ui.frontend.react.forms.af` module . Also, copy the file [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx` ](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and paste it inside `src` folder of `ui.frontend.react` 
 
 - Preview the form in local development server using the following command,
 ```
@@ -29,20 +29,25 @@ npm run start
 
 # 3. Localisation of a multi-step form
 
-- Open the form model definition saved earlier in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
-> One would need to still make use of machine/human translation to actually translate the string as per language.
-
+- Open the form model definition saved earlier (ie) `public/L2NvbnRlbnQvZm9ybXMvYWYvY29udGFjdA==.form.json` in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation.
+``` 
+One would need to still make use of machine/human translation to actually translate the string as per language.
+```
 
 - You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
 - To preview the form in a particular locale, we have made use of `react-router`. With the help of this library, we could pass language in the URL path. 
 
-- Let's import the dictionary created in the last step in the front end module.
+- Let's import the dictionary created in the last step in the front end module as seen [here](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx#L11) 
 
-- Preview the form on your local development server by following the steps mentioned [here](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#3-form-rendering-during-local-development)
+- Preview the form on your local development server by navigating to `ui.frontend.react.forms.af` module and using the following command
+```
+npm run start
+```
 
+- Change the translation for the string `Identify Yourself` in the `de-DE` language by navigating to `generated/__localization__` folder. For now, let's change it to `Identify Yourself de`
 
-
+- Open the form in local development server by navigating to `localhost:3000/de-DE` and you should see the above string translated
 
 
 
