@@ -38,8 +38,6 @@ One would need to still make use of machine/human translation to actually transl
 
 - To preview the form in a particular locale, we have made use of `react-router`. With the help of this library, we could pass language in the URL path. 
 
-- Let's import the dictionary created in the last step in the front end module as seen [here](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx#L11) 
-
 - Preview the form on your local development server by navigating to `ui.frontend.react.forms.af` module and using the following command
 ```
 npm run start
@@ -48,6 +46,3 @@ npm run start
 - Change the translation for the string `Identify Yourself` in the `de-DE` language by navigating to `generated/__localization__` folder. For now, let's change it to `Identify Yourself de`
 
 - Open the form in local development server by navigating to `localhost:3000/de-DE` and you should see the above string translated. The dictionary is fetched from the local development server, you can check the `network tab` in browser dev tools.
-
-
-
