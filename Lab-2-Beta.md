@@ -6,6 +6,13 @@ For this session, please setup development environment as mentioned in the [last
 
 - Install the latest [visual code extension](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/assets/adaptive-form-builder-0.12.0.vsix?lang=en) which is **required** to localise adaptive form definition. To use the new version, uninstall the previous version and install the latest one. More details can be found [here](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/using/visual-studio-code-extension-for-headless-adaptive-forms.html)
 
+- To fetch the form model definition from local development server without using AEM, we would need to update the environment variables and web pack configuration. Let's first install web pack plugin and react router related dependencies using the following command,
+```
+npm install --save-dev copy-webpack-plugin --save react-router-dom react-router
+```
+
+- Copy and paste the file contents from [`webpack.common.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.common.js), [`webpack.dev.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.dev.js), [`.env`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env), [`.env.development`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env.development) in `ui.frontend.react.forms.af` module . Also, copy the file [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx` ](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and paste it inside `src` folder of `ui.frontend.react` 
+
 # 2. Creation of a multi-step form
 
 - Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/examples/multistep.form.json). Let's first upload the form model definition downloaded into AEM as a dam asset. After you are logged in, in the upper-left corner, tap Adobe Experience Manager > Assets > Files. Tap Create and select Files. Upload the file `multistep.form.json` as DAM asset
@@ -13,13 +20,6 @@ For this session, please setup development environment as mentioned in the [last
 - After the upload is complete. Navigate to Adobe Experience Manager > Forms > Forms & Documents and open the contact form in editor. Tap the Adaptive Forms Container component and Tap Properties. In the properties explorer, select the `multistep.form.json` dam asset path for the Forms Runtime Document Path option. The container component displays a rendition of the form.
 
 - Let's download the form model definition of this adaptive form to local file system. Let's use the [list forms API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/List-Forms) to get the id of this form. For example, in this case, search for the form `/content/forms/af/contact` in the output of the API and based on the `id`, use the [fetch form API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/Get-Form-Definition) to get the form mode definition. Right click, click on `Save As`, rename the extension to `.form.json` and save it inside `public` folder of `ui.frontend.react.forms.af` module. Please remove the additional fields `afModelDefinition`, `dataSchema` and `submissionTypes` from the json so that it aligns to the `adaptive form v2` schema.
-
-- To fetch the form model definition from local development server without using AEM, we would need to update the environment variables and web pack configuration. Let's first install web pack plugin and react router related dependencies using the following command,
-```
-npm install --save-dev copy-webpack-plugin --save react-router-dom react-router
-```
-
-- Copy and paste the file contents from [`webpack.common.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.common.js), [`webpack.dev.js`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/webpack.dev.js), [`.env`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env), [`.env.development`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/.env.development) and [`tsconfig.json`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/tsconfig.json) in `ui.frontend.react.forms.af` module . Also, copy the file [`Form.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/Form.tsx) and [`FormWithLanguageRoute.tsx` ](https://github.com/adobe/aem-forms-af-runtime/blob/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and paste it inside `src` folder of `ui.frontend.react` 
 
 - Preview the form in local development server using the following command,
 ```
