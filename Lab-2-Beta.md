@@ -15,10 +15,12 @@ For this session, please setup development environment as mentioned in the [last
 
 - You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
-- Let's import the dictionary created in the last step in the front end module. Update the `Form.tsx` file present inside `ui.frontend.react.forms.af` module with the [following](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)
+- To preview the form in a particular locale, we have made use of `react-router`. With the help of this library, we could pass language in the URL path. To install the related dependencies, navigate to `ui.frontend.react.forms.af` and run the following command
+> npm install react-router-dom react-router
+
+- Let's import the dictionary created in the last step in the front end module. Copy the [`Form.tsx`]((https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/Form.tsx)) and [`FormWithLanguageRoute.tsx`](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/src/FormWithLanguageRoute.tsx) and paste these files inside `src` directory of `ui.frontend.react.forms.af` module.
 
 - Preview the form on your local development server by following the steps mentioned [here](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#3-form-rendering-during-local-development)
-> To preview during local development, please update form json using the form container properties dialog for the form `/content/forms/af/contact`
 
 
 
