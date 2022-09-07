@@ -1,17 +1,25 @@
 # 1. Set up Development environment
 
-For this session, please setup development environment as mentioned in the [last session](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#1-set-up-development-environment). Additionally, one would have to install the following artifacts to use the new features like localization, forms web sdk improvements etc
+For this session, please setup development environment as mentioned in the [last session](https://github.com/adobe/aem-forms-af-runtime/wiki/Lab-1---Beta#1-set-up-development-environment). It is expected that you have completed lab 1 before this lab session. Additionally, one would have to install the following artifacts to use the new features like localization, forms web sdk improvements etc
 
 - Navigate to the `ui.frontend.forms.af` module inside the project created during last lab session and update the forms web sdk to the latest version (ie) `0.22.4`. An example can be seen [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/package.json#L37-L39) and re-build the project after updating the dependencies.
 
 - Install the latest [visual code extension](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/assets/adaptive-form-builder-0.12.0.vsix?lang=en) which has support to localise adaptive form definition. To use the new version, uninstall the previous version and install the latest one. More details can be found [here](https://experienceleague.adobe.com/docs/experience-manager-headless-adaptive-forms/using/visual-studio-code-extension-for-headless-adaptive-forms.html)
 
-# 2. Localisation of a multi-step form
+# 2. Creation of a multi-step form
 
-- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/examples/multistep.form.json). Create `examples` folder inside `ui.frontend.react.forms.af` module and move the above downloaded file inside the directory. Open this file in VS Code.
+- Download the multistep.form.json from [here](https://github.com/adobe/aem-forms-af-runtime/blob/gh-pages/lab2/ui.frontend.react.forms.af/examples/multistep.form.json). Let's first upload the form model definition downloaded into AEM as a dam asset. After you are logged in, in the upper-left corner, tap Adobe Experience Manager > Assets > Files. Tap Create and select Files. Upload the file `multistep.form.json` as DAM asset
 
-- Once the file is opened in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
+- After the upload is complete. Navigate to Adobe Experience Manager > Forms > Forms & Documents and open the contact form in editor. Tap the Adaptive Forms Container component and Tap Properties. In the properties explorer, select the `multistep.form.json` dam asset path for the Forms Runtime Document Path option. The container component displays a rendition of the form.
+
+- Let's download the form model definition of this adaptive form to local file system. Let's use the [list forms API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/List-Forms) to get the id of this form. For example, in this case, search for the form `/content/forms/af/contact` in the output of the API and based on the `id`, use the [fetch form API](https://opensource.adobe.com/aem-forms-af-runtime/api/#tag/Get-Form-Definition) to get the form mode definition. Right click, click on `Save As`, rename the extension to `.form.json` and save it inside `public` folder of `ui.frontend.react.forms.af` module. Please remove the additional fields `afModelDefinition`, `dataSchema` and `submissionTypes` from the json so that it aligns to the `adaptive form v2` schema.
+
+
+# 3. Localisation of a multi-step form
+
+- Open the form model definition in VS Code, you should see a `FORM TREE` menu in the explorer. On the right of `FORM TREE`, you should see an icon to translate form definition. Please click this icon to harvest localisable keys and dictionary creation. 
 > One would need to still make use of machine/human translation to actually translate the string as per language.
+
 
 - You should see `afs:translationIds` key under properties for all form objects which contains localisable keys. 
 
